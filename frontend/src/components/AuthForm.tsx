@@ -33,7 +33,6 @@ export const AuthForm: React.FC<AuthFormProps> = ({ mode }) => {
         });
       }
     } catch (error) {
-      // Error is handled by the store
     }
   };
 
@@ -49,7 +48,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ mode }) => {
       {mode === "register" && (
         <div>
           <label className="block text-sm font-medium text-gray-700">
-            Name
+            Nombre
           </label>
           <input
             type="text"
@@ -63,20 +62,21 @@ export const AuthForm: React.FC<AuthFormProps> = ({ mode }) => {
       )}
 
       <div>
-        <label className="block text-sm font-medium text-gray-700">Email</label>
+        <label className="block text-sm font-medium text-gray-700">Correo Electrónico</label>
         <input
           type="email"
           name="email"
           required
           value={formData.email}
           onChange={handleChange}
+          placeholder="tu@email.com"
           className="mt-1 block w-full rounded-md border-gray-300 shadow-sm"
         />
       </div>
 
       <div>
         <label className="block text-sm font-medium text-gray-700">
-          Password
+          Contraseña
         </label>
         <input
           type="password"
@@ -84,6 +84,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ mode }) => {
           required
           value={formData.password}
           onChange={handleChange}
+          placeholder="Ingresa tu contraseña"
           className="mt-1 block w-full rounded-md border-gray-300 shadow-sm"
         />
       </div>
@@ -91,7 +92,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ mode }) => {
       {mode === "register" && (
         <div>
           <label className="block text-sm font-medium text-gray-700">
-            Confirm Password
+            Confirmar Contraseña
           </label>
           <input
             type="password"
@@ -99,6 +100,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ mode }) => {
             required
             value={formData.confirmPassword}
             onChange={handleChange}
+            placeholder="Confirma tu contraseña"
             className="mt-1 block w-full rounded-md border-gray-300 shadow-sm"
           />
         </div>
@@ -111,7 +113,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ mode }) => {
         disabled={isLoading}
         className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 disabled:opacity-50"
       >
-        {isLoading ? "Loading..." : mode === "login" ? "Sign In" : "Sign Up"}
+        {isLoading ? "Cargando..." : mode === "login" ? "Iniciar Sesión" : "Registrarse"}
       </button>
     </form>
   );

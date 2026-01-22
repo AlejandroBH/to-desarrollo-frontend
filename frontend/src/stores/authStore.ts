@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import axios from "axios";
+import { mockUsers, mockCredentials } from "@/data/mockData";
 
 interface User {
   id: string;
@@ -30,7 +30,7 @@ interface RegisterData {
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       user: null,
       token: null,
       isAuthenticated: false,
@@ -40,26 +40,25 @@ export const useAuthStore = create<AuthState>()(
       login: async (email: string, password: string) => {
         set({ isLoading: true, error: null });
 
+        await new Promise((resolve) => setTimeout(resolve, 800));
+
         try {
-          const response = await axios.post("/api/auth/login", {
-            email,
-            password,
-          });
+          if (email === mockCredentials.email && password === mockCredentials.password) {
+            const user = mockUsers[0];
+            const token = 'mock-jwt-token-' + Date.now();
 
-          const { user, token } = response.data;
-
+            set({
+              user,
+              token,
+              isAuthenticated: true,
+              isLoading: false,
+            });
+          } else {
+            throw new Error('Invalid credentials');
+          }
+        } catch (error: unknown) {
           set({
-            user,
-            token,
-            isAuthenticated: true,
-            isLoading: false,
-          });
-
-          // Set token in axios defaults
-          axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-        } catch (error: any) {
-          set({
-            error: error.response?.data?.message || "Login failed",
+            error: error instanceof Error ? error.message : 'Login failed',
             isLoading: false,
           });
           throw error;
@@ -69,18 +68,27 @@ export const useAuthStore = create<AuthState>()(
       register: async (data: RegisterData) => {
         set({ isLoading: true, error: null });
 
+        await new Promise((resolve) => setTimeout(resolve, 800));
+
         try {
-          const response = await axios.post("/api/auth/register", data);
+          const newUser: User = {
+            id: String(mockUsers.length + 1),
+            email: data.email,
+            name: data.name,
+            avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(data.name)}&background=random&color=fff`,
+          };
+
+          const token = 'mock-jwt-token-' + Date.now();
 
           set({
-            user: response.data.user,
-            token: response.data.token,
+            user: newUser,
+            token,
             isAuthenticated: true,
             isLoading: false,
           });
-        } catch (error: any) {
+        } catch (error: unknown) {
           set({
-            error: error.response?.data?.message || "Registration failed",
+            error: error instanceof Error ? error.message : 'Registration failed',
             isLoading: false,
           });
           throw error;
@@ -93,8 +101,6 @@ export const useAuthStore = create<AuthState>()(
           token: null,
           isAuthenticated: false,
         });
-
-        delete axios.defaults.headers.common["Authorization"];
       },
 
       clearError: () => set({ error: null }),

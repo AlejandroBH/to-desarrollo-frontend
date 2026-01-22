@@ -1,5 +1,5 @@
 import React from "react";
-import { useTaskStore } from "@/stores/taskStore";
+import { useTaskStore, type TaskStatus } from "@/stores/taskStore";
 import { TaskColumn } from "./TaskColumn";
 
 const COLUMNS = [
